@@ -8,13 +8,19 @@ I'm a design student in HCDE 310, learning Python and Flask.
 - Build in small pieces. Before you change files, tell us which ones. Don't commit.
 
 ## How we like to work
-- Work through snippets of code, 
+- Work through snippets of code, providing explanations of the codes functionality in plain English.
+- Generating functions and HTML documents/templates are okay but thorough and complete explanation of the code is necessary. 
 
 ## Our project
 (Only what you've decided: who it's for, what they're trying to do, your APIs and their limits.)
+- My project serves students at the University of Washington - Seattle campus and other Seattle residents nearby
+- My intended user group wants to be able to search recipes using ingredient names, import recipe ingredients to a shopping list, be able to search products and add them to the same list, and be able to see prices for each product and their quantities as well as a total price of all items in a list
+- I will be using Kroger API (using real data), and TinyPlates API
+- Kroger's API has a 10,000 call rate limit per day
+- TinyPlates API has a 50 call rate limit per day
 
 ## Not decided yet
-(List what's still open.)
+- 
 
 ## Wrap up
 When we say "wrap up": add an entry to ai_use.md with the date and the files and functions you wrote or changed, one line each, starting with "AI draft: check me." Leave "Reflection:" blank. Suggest a commit message. Don't commit until we say yes.
