@@ -10,20 +10,36 @@ def home():
 
 @app.route("/list")
 def list():
+    # create new list with unique identifying code
+    # save list id to .json file
+
+
     return render_template("list.html")
 
 @app.route("/product_search")
-def home():
+def product_search():
+    # product search 
+
+
     return render_template("products.html")
 
 @app.route("/product_details")
-def home():
+def product_details():
+    # product details 
+
+
     return render_template("products-details.html")
     
 @app.route("/recipe_search")
-def home():
+def recipe_search():
+    # recipe search 
+
+
     return render_template("recipes.html")
 
 @app.route("/recipe_details")
-def home():
+def recipe_details():
+    # recipe details 
+
+
     return render_template("recipe-details.html")

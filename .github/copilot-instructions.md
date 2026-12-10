@@ -20,6 +20,7 @@ I'm a design student in HCDE 310, learning Python and Flask.
 - TinyPlates API has a 50 call rate limit per day
 
 ## Not decided yet
+- Design elements (HTML elements) where does everything go?
 - 
 
 ## Wrap up
