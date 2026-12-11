@@ -1,6 +1,7 @@
 import os
 import requests
 from dotenv import load_dotenv
+from pprint import pprint
 
 load_dotenv()
 tinykey = os.getenv("tinykey")
@@ -14,8 +15,11 @@ def get_recipes(term):
         headers={"Authorization": f"Bearer {tinykey}"},                         # same functionality as seen in the Kroger API call, encodes authorization credentials into HTTP link
         params={
             "query" : term,
-            "limit" : 1
+            "limit" : 1,
+            
         }
     )
     recipes = tiny_response.json()
-    print (recipes)
+    pprint (recipes)
+
+get_recipes("potato")

@@ -2,6 +2,7 @@ import os
 import requests
 from dotenv import load_dotenv
 from requests.auth import HTTPBasicAuth
+from pprint import pprint
 
 load_dotenv()
 kr_id = os.getenv("client_id")
@@ -27,10 +28,11 @@ def fetch_new_token():
     token_resp.raise_for_status()                                               # built-in method in the requests library that catches when an HTTP request fails and raises an exception, this was the failsave/catch implemented by Claude,  could use "if token_resp.status_code() == 200:" to catch failed requests instead
     token_data = token_resp.json()                                              # storing json file data from token_resp function
     # print(token_data)                                                           # I needed this to check for key names for expiry time and access token
-    access_token = token_data["access_token"]                                   # sets access_token equal to the value linked to the key "access_token" in the data received from the server (a String that is the access token)
+    return token_data["access_token"]                                   # sets access_token equal to the value linked to the key "access_token" in the data received from the server (a String that is the access token)
     # print(token_data.get("expires_in"))                                         # these access tokens expire after a time, prints value linked with key "expires_in"
 
-# # API Call request using access token
+# access_token = fetch_new_token()
+# # # API Call request using access token
 # kr_response = requests.get(
 #     f"{kr_url}/v1/products",                                                # used base URL with different endpoints to access product data
 #     headers={"Authorization": f"Bearer {access_token}",                     # sends authorization credentials using a header, formatted as "Bearer {access_token}". Again, headers encode metadata into the HTTP link
@@ -43,17 +45,26 @@ def fetch_new_token():
 # products = kr_response.json()
 # print (products)
 
-def get_products(term, location_id):
-    global access_token
+def get_products(term):
+    access_token = fetch_new_token()
     for attempt in range(2):
         r = requests.get(
             f"{kr_url}/v1/products",
             headers={"Authorization": f"Bearer {access_token}", "Accept": "application/json"},
-            params={"filter.term": term, "filter.locationId": location_id}, 
+            params={"filter.term": term, 
+                    "filter.limit" : 1,
+                    "fields": [""]},
+                    # "filter.locationId": location_id},        not necessary for current scope
             timeout=10,
         )
         if r.status_code == 401 and attempt == 0:
             access_token = fetch_new_token()
             continue
         r.raise_for_status()
-        return r.json()
+    return r.json()
+
+access_token = fetch_new_token()
+pprint (get_products("potato"))
+# e = get_products("potato")
+# for product in e['data']:
+#     print(product['description'])

@@ -6,8 +6,13 @@ list_name = ""
 # list item format: {"product_name" : "", "product_price": #.##, "product_quantity": #}
 list_contents = {}
 
-def add_item():
+# for each function, short description, inputs and returns
 
+def add_item():
+    """user adding an item to the list"""
+    # input: item name
+    # appends item to a list
+    # return: error if fails
 
 def set_quantity():
 
