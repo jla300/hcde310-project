@@ -19,4 +19,6 @@ Created additional functions for product details and recipe details pages, works
 
 Generated code for a function that manages adding ingredients from a recipe to the list, made changes to login code, and updated copilot instructions to hopefully log each action done by AI
 
+AI-written add_item() function, using find_price() with item name as an input, takes item name and item price, sets quantity and adds to list, saves list contents
 
+AI-written set_quantity(), remove_item(), and clear() functions

@@ -2,7 +2,7 @@
 import json
 from urllib import request
 
-from kroger import get_products
+from kroger import get_products, get_product_by_id
 from plates import get_recipe_by_id, get_recipes
 
 # data structure hierarchy: user, list id, list name, list contents
@@ -31,27 +31,46 @@ def new_list():
     with open("lists.json", "w") as f:
         json.dump(lists.json, f)
 
-def add_item():
+def add_item(item_name, item_price):
     """user adding an item to the list"""
-    # input: item name
-    # appends item to a list of dictionaries formatted as: {"product_name" : "", "product_price": #.##, "product_quantity": #}
+    # input: item name, item price
+    # gets item name from form, uses find_price() to find price of item/product, adds item to list contents
+    list_contents[item_name] = {"product_price": item_price, "product_quantity": 1}
+    # appends item to a list of dictionaries formatted as: {"product_name" : "", "product_price": #.##, "product_quantity": #} stored in list_contents alongside list ID and list name in lists.json
+    with open("lists.json", "r") as f:
+        lists.json = json.load(f)
+    lists.json[list_id]["contents"][item_name] = {"product_price": item_price, "product_quantity": 1}
+    with open("lists.json", "w") as f:
+        json.dump(lists.json, f)
     # return: error if fails
+    return None
 
 def set_quantity():
     """sets item quantity"""
-    # input: integer value
+    # input: user input integer value
+    # gets user input from form
+    quantity = request.form.get("quantity")
     # sets quantity of item in the list, must reference item from list contents when changing value, default value is 1
+    list_contents[item_name]["product_quantity"] = int(quantity)
     # return: error if fails
+    return None
 
 def remove_item():
     """user removing an item from the list"""
     # input: item name taken from list contents
+    # gets item name from form
+    item_name = request.form.get("item_name")
     # removes item from list contents
+    del list_contents[item_name]
     # return: error if fails
+    return None
 
 def clear():
     """user clearing all items from the list"""
     # clears all items from list contents
+    list_contents.clear()
+    # return: error if fails
+    return None
 
 def find_price():
     """finding price of item/product using Kroger API call"""
