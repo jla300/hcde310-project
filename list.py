@@ -1,4 +1,6 @@
 # import 
+import json
+
 from kroger import get_products
 from plates import get_recipes
 
@@ -22,6 +24,11 @@ def new_list():
     # creates list ID, 6-character randomized alphanumeric String
     # all IDs should be saved to lists.json and no two lists should have the same ID
     # list ID, list name, and list contents should all be saved to lists.json
+    with open("lists.json", "r") as f:
+        lists.json = json.load(f)
+    lists.json[list_id] = {"name": list_name, "contents": list_contents}
+    with open("lists.json", "w") as f:
+        json.dump(lists.json, f)
 
 def add_item():
     """user adding an item to the list"""

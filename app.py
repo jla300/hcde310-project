@@ -2,8 +2,8 @@ import random
 import string
 
 from flask import Flask, json, render_template, request
-from kroger import get_products
-from plates import get_recipes
+from kroger import get_products, get_product_by_id
+from plates import get_recipes, get_recipe_by_id
 
 app = Flask(__name__)
 
@@ -62,27 +62,31 @@ def list():
 @app.route("/product_search")
 def product_search():
     # product search 
+    query = request.form.get("query")
+    products = get_products(query)
 
-
-    return render_template("products.html")
+    return render_template("products.html", products=products)
 
 @app.route("/product_details")
 def product_details():
-    # product details 
+    # product details, page for user to view a product's details and add it to their list
+    product_id = request.form.get("product_id")
+    product = get_product_by_id(product_id)
 
-
-    return render_template("products-details.html")
+    return render_template("products-details.html", product=product)
     
 @app.route("/recipe_search")
 def recipe_search():
     # recipe search 
-
+    query = request.form.get("query")
+    recipes = get_recipes(query)
 
     return render_template("recipes.html")
 
 @app.route("/recipe_details")
 def recipe_details():
     # recipe details 
+    recipe_id = request.form.get("recipe_id")
+    recipe = get_recipe_by_id(recipe_id)
 
-
-    return render_template("recipe-details.html")
+    return render_template("recipe-details.html", recipe=recipe)

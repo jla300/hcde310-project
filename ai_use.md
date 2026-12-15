@@ -14,3 +14,7 @@ https://claude.ai/share/89e1b5d9-25bd-4e91-83cf-8003e569f4ad
 
 In-line text suggestions used to process user credentials, and save to file
 Also used to generate list ID and save that to file under user account as well
+
+Created additional functions for product details and recipe details pages, works with one specific product/recipe rather than providing a list of results to display
+
+

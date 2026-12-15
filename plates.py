@@ -20,6 +20,16 @@ def get_recipes(term):
         }
     )
     recipes = tiny_response.json()
-    pprint (recipes)
+    return recipes
 
-get_recipes("potato")
+def get_recipe_by_id(recipe_id):
+    tiny_response = requests.get(
+        f'https://api.tinyplates.dev/recipes/{recipe_id}',
+        headers={"Authorization": f"Bearer {tinykey}"},                         # same functionality as seen in the Kroger API call, encodes authorization credentials into HTTP link
+    )
+    recipe = tiny_response.json()
+    return recipe
+
+# # testing the functions
+# pprint(get_recipes("potato"))
+# pprint(get_recipe_by_id("potato-soup"))

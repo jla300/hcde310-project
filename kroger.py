@@ -63,8 +63,23 @@ def get_products(term):
         r.raise_for_status()
     return r.json()
 
-access_token = fetch_new_token()
-pprint (get_products("potato"))
-# e = get_products("potato")
-# for product in e['data']:
-#     print(product['description'])
+def get_product_by_id(product_id):
+    access_token = fetch_new_token()
+    for attempt in range(2):
+        r = requests.get(
+            f"{kr_url}/v1/products/{product_id}",
+            headers={"Authorization": f"Bearer {access_token}", "Accept": "application/json"},
+            timeout=10,
+        )
+        if r.status_code == 401 and attempt == 0:
+            access_token = fetch_new_token()
+            continue
+        r.raise_for_status()
+    return r.json()
+
+# # testing functions
+# access_token = fetch_new_token()
+# pprint (get_products("potato"))
+# # e = get_products("potato")
+# # for product in e['data']:
+# #     print(product['description'])
