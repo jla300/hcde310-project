@@ -45,7 +45,7 @@ def add_item(item_name, item_price):
     # return: error if fails
     return None
 
-def set_quantity():
+def set_quantity(item_name, quantity):
     """sets item quantity"""
     # input: user input integer value
     # gets user input from form
@@ -55,7 +55,7 @@ def set_quantity():
     # return: error if fails
     return None
 
-def remove_item():
+def remove_item(item_name):
     """user removing an item from the list"""
     # input: item name taken from list contents
     # gets item name from form
@@ -72,23 +72,32 @@ def clear():
     # return: error if fails
     return None
 
-def find_price():
+def find_price(item_name):
     """finding price of item/product using Kroger API call"""
     # input: item name
+    # item_name = request.form.get("item_name")
     # uses get_products() to find price of item/product
+    price = get_product_by_id(item_name)["data"][0]["items"][0]["price"]["regular"]
     # return: price of item/product
+    return price
 
 def product_search():
     """searches for products using query and Kroger API"""
     # get search query from text field/search bar
+    query = request.form.get("query")
     # use get_products()
+    products = get_products(query)
     # return: list of products
+    return products
 
 def recipe_search():
     """searches for recipes using query and TinyPlates API"""
     # get search query from text field/search bar
+    query = request.form.get("query")
     # use get_recipes()
+    recipes = get_recipes(query)
     # return: list of recipes
+    return recipes
 
 def add_ingredients(recipe_id):
     """adds ingredients from recipe to list"""

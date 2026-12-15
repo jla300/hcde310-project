@@ -22,3 +22,5 @@ Generated code for a function that manages adding ingredients from a recipe to t
 AI-written add_item() function, using find_price() with item name as an input, takes item name and item price, sets quantity and adds to list, saves list contents
 
 AI-written set_quantity(), remove_item(), and clear() functions
+
+AI-written find_price(), product_search(), and recipe_search() functions
