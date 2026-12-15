@@ -11,14 +11,15 @@ def home():
 @app.route("/login")
 def login():
     # login page for user to enter credentials
-
+    # checks user credentials against stored data in lists.json file
 
     return render_template("login.html")
 
 @app.route("/signup")
 def signup():
     # signup page for user to create account
-
+    # checks if username already exists in lists.json file
+    # if username does not exist, creates new user account and saves to lists.json file
 
     return render_template("signup.html")
 
