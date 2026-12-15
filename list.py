@@ -2,6 +2,8 @@
 from kroger import get_products
 from plates import get_recipes
 
+# data structure hierarchy: user, list id, list name, list contents
+
 list_name = ""
 # list item format: {"product_name" : "", "product_price": #.##, "product_quantity": #}
 list_contents = {}
@@ -26,26 +28,35 @@ def set_quantity():
     """sets item quantity"""
     # input: integer value
     # sets quantity of item in the list, must reference item from list contents when changing value, default value is 1
-    # return: ??
+    # return: error if fails
 
 def remove_item():
     """user removing an item from the list"""
+    # input: item name taken from list contents
+    # removes item from list contents
+    # return: error if fails
 
 def clear():
     """user clearing all items from the list"""
+    # clears all items from list contents
 
 def find_price():
     """finding price of item/product using Kroger API call"""
+    # input: item name
+    # uses get_products() to find price of item/product
+    # return: price of item/product
 
 def product_search():
     """searches for products using query and Kroger API"""
     # get search query from text field/search bar
     # use get_products()
+    # return: list of products
 
 def recipe_search():
     """searches for recipes using query and TinyPlates API"""
     # get search query from text field/search bar
     # use get_recipes()
+    # return: list of recipes
 
 def save_list():
     """saves list and data to lists.json"""
@@ -53,4 +64,5 @@ def save_list():
 
 def load_list():
     """loads list and data from lists.json"""
-    # 
+    # loads list by list ID from lists.json, user must log in and list IDs are stored with the user's account
+    # list name and contets fall under the list ID and should be loaded into the list object in memory

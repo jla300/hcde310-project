@@ -1,3 +1,6 @@
+Will be using GitHub's VSCode Copilot assistant (student subscription) to help program/code and Claude for explanations of concepts and also programming assistance. In-line suggestions will be used but all AI use will be done with a spec or directions written by me first and all AI use will be logged here.
+
+
 API calls pulled from p0 files, assisted by Claude to use OAuth for Kroger API.
 Link:
 https://claude.ai/share/2a7e8d3f-1cf3-41ea-89fa-a7452db2ee31
