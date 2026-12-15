@@ -11,20 +11,29 @@ app = Flask(__name__)
 def home():
     return render_template("home.html")
 
-@app.route("/login")
+def load_data():
+    # Reads lists.json. If the file is missing or empty, treat it as "no data yet"
+    try:
+        with open("lists.json", "r") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+@app.route("/login", methods=["GET", "POST"])
 def login():
-    # login page for user to enter credentials
-    username = request.form.get("username")
-    password = request.form.get("password")
-    # checks user credentials against stored data in lists.json file
-    # if credentials are valid, logs in the user
-    # if credentials are invalid, returns an error message
-    with open("lists.json", "r") as f:
-        lists_data = json.load(f)
+    # Just visiting: show the empty form
+    if request.method == "GET":
+        return render_template("login.html")
+
+    # Form submitted
+    username = request.form.get("username", "").strip()
+    password = request.form.get("password", "")
+
+    lists_data = load_data()
+
     if username in lists_data and lists_data[username] == password:
         return render_template("login.html", success="Login successful.")
-    else:
-        return render_template("login.html", error="Invalid username or password.")
+    return render_template("login.html", error="Invalid username or password.")
 
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
@@ -39,8 +48,7 @@ def signup():
     if username == "" or password == "":
         return render_template("signup.html", error="Username and password cannot be empty.")
 
-    with open("lists.json", "r") as f:
-        lists_data = json.load(f)
+    lists_data = load_data()
 
     if username in lists_data:
         return render_template("signup.html", error="Username already exists.")
@@ -57,8 +65,7 @@ def list():
     list_id = "".join(random.choices(string.ascii_letters + string.digits, k=6))  # AI-written: generates a random 6-character alphanumeric string to be used as the unique identifier for the list
     list_name = request.form.get("list_name")
     # save list id to .json file, under user account, along with list name and contents
-    with open("lists.json", "r") as f:
-        lists_data = json.load(f)
+    lists_data = load_data()
     lists_data[list_id] = {"name": list_name, "contents": {}}
     with open("lists.json", "w") as f:
         json.dump(lists_data, f)
