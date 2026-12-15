@@ -10,6 +10,8 @@ I'm a design student in HCDE 310, learning Python and Flask.
 ## How we like to work
 - Work through snippets of code, providing explanations of the codes functionality in plain English.
 - Generating functions and HTML documents/templates are okay but thorough and complete explanation of the code is necessary. 
+- Log changes to files and functions in ai_use.md with the date and a one-line description of what was done. Start each entry with "AI draft: check me." Leave "Reflection:" blank. Suggest a commit message. Don't commit until we say yes.
+- In-line suggestions follow this logging rule. If you make a suggestion, explain what it does and why it's useful. If we accept it, log it in ai_use.md with the date and a one-line description of what was done. Start each entry with "AI draft: check me." Leave "Reflection:" blank. Suggest a commit message. Don't commit until we say yes.
 
 ## Our project
 (Only what you've decided: who it's for, what they're trying to do, your APIs and their limits.)

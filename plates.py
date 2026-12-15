@@ -16,7 +16,7 @@ def get_recipes(term):
         params={
             "query" : term,
             "limit" : 1,
-            
+            "fields": ["id", "title", "description"]
         }
     )
     recipes = tiny_response.json()

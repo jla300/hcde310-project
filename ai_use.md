@@ -17,4 +17,6 @@ Also used to generate list ID and save that to file under user account as well
 
 Created additional functions for product details and recipe details pages, works with one specific product/recipe rather than providing a list of results to display
 
+Generated code for a function that manages adding ingredients from a recipe to the list, made changes to login code, and updated copilot instructions to hopefully log each action done by AI
+
 

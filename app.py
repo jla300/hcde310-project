@@ -19,8 +19,12 @@ def login():
     # checks user credentials against stored data in lists.json file
     # if credentials are valid, logs in the user
     # if credentials are invalid, returns an error message
-
-    return render_template("login.html")
+    with open("lists.json", "r") as f:
+        lists.json = json.load(f)
+    if username in lists.json and lists.json[username] == password:
+        return render_template("login.html", success="Login successful.")
+    else:
+        return render_template("login.html", error="Invalid username or password.")
 
 @app.route("/signup")
 def signup():

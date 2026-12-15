@@ -1,8 +1,9 @@
 # import 
 import json
+from urllib import request
 
 from kroger import get_products
-from plates import get_recipes
+from plates import get_recipe_by_id, get_recipes
 
 # data structure hierarchy: user, list id, list name, list contents
 
@@ -69,6 +70,20 @@ def recipe_search():
     # get search query from text field/search bar
     # use get_recipes()
     # return: list of recipes
+
+def add_ingredients(recipe_id):
+    """adds ingredients from recipe to list"""
+    # input: recipe ID
+    # gets recipe ID from form
+    recipe_id = request.form.get("recipe_id")
+    # uses get_recipe_by_id() to find ingredients of recipe
+    recipe = get_recipe_by_id(recipe_id)
+    # loops call to Kroger API to find each ingredient
+    for ingredient in recipe["ingredients"]:
+        # find the price of each ingredient
+        price = find_price(ingredient)
+        # add each ingredient to the list
+        add_item(ingredient, price)
 
 def save_list():
     """saves list and data to lists.json"""

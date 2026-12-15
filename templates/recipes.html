@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dawg Dishes</title>
+</head>
+<body>
+  <h1>Dawg Dishes</h1>
+  <h2>Recipes</h2>
+  <p>Here are recipes related to {{ term }}</p>
+  <!-- Recipes results should be displayed as a grid of interactable cards -->
+   <!-- Each card should display the recipe title and description and have a small + button that allows the user to add the recipe's ingredients to their list -->
+  <div class="recipe-grid">
+    {% for recipe in recipes %}
+      <div class="recipe-card">
+        <h3>{{ recipe.title }}</h3>
+        <p>{{ recipe.description }}</p>
+        <button onclick="window.location.href='/recipe_details?recipe_id={{ recipe.id }}'">View Details</button>
+        <!-- Ingredients are added by taking the name of each ingredient, looping a call to the Kroger API, and using add_item() to add the top result of each ingredient to the list -->
+        <button onclick="add_ingredients({{ recipe.id }})">Add Ingredients</button>
+      </div>
+    {% endfor %}
+  </div>
+</html>
