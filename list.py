@@ -4,6 +4,8 @@ from plates import get_recipes
 
 # data structure hierarchy: user, list id, list name, list contents
 
+user = ""
+list_id = ""
 list_name = ""
 # list item format: {"product_name" : "", "product_price": #.##, "product_quantity": #}
 list_contents = {}

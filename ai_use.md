@@ -12,3 +12,5 @@ Heavily relied on AI assistance when designing HTML templates
 Asked Copilot to explain how to pass a user input from HTML back into a python file
 https://claude.ai/share/89e1b5d9-25bd-4e91-83cf-8003e569f4ad
 
+In-line text suggestions used to process user credentials, and save to file
+Also used to generate list ID and save that to file under user account as well

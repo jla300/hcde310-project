@@ -1,4 +1,7 @@
-from flask import Flask, render_template, request
+import random
+import string
+
+from flask import Flask, json, render_template, request
 from kroger import get_products
 from plates import get_recipes
 
@@ -25,18 +28,34 @@ def signup():
     username = request.form.get("username")
     password = request.form.get("password")
     # checks if username already exists in lists.json file
-    
     # if username exists, returns an error message
     # if username does not exist, creates new user account and saves to lists.json file
-
+    if username.strip() == "" or password.strip() == "":
+        return render_template("signup.html", error="Username and password cannot be empty.")
+    # Check if username already exists
+    # If it does, return an error message
+    # If it doesn't, create a new user account and save to lists.json file
+    with open("lists.json", "r") as f:
+        lists.json = json.load(f)
+    if username in lists.json:
+        return render_template("signup.html", error="Username already exists.")
+    # Create a new user account and save to lists.json file
+    lists.json[username] = password
+    with open("lists.json", "w") as f:      # saves the updated lists.json file with the new user account
+        json.dump(lists.json, f)
 
     return render_template("signup.html")
 
 @app.route("/list")
 def list():
     # create new list with unique identifying code
-    # save list id to .json file
-
+    list_id = "".join(random.choices(string.ascii_letters + string.digits, k=6))  # AI-written: generates a random 6-character alphanumeric string to be used as the unique identifier for the list
+    # save list id to .json file, under user account, along with list name and contents
+    with open("lists.json", "r") as f:
+        lists.json = json.load(f)
+    lists.json[list_id] = {"name": list_name, "contents": {}}
+    with open("lists.json", "w") as f:
+        json.dump(lists.json, f)
 
     return render_template("list.html")
 
