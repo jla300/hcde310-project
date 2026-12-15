@@ -8,28 +8,49 @@ list_contents = {}
 
 # for each function, short description, inputs and returns
 
+def new_list():
+    """user creating a new list"""
+    # input: list name
+    # load lists.json to check existing list IDs
+    # creates list ID, 6-character randomized alphanumeric String
+    # all IDs should be saved to lists.json and no two lists should have the same ID
+    # list ID, list name, and list contents should all be saved to lists.json
+
 def add_item():
     """user adding an item to the list"""
     # input: item name
-    # appends item to a list
+    # appends item to a list of dictionaries formatted as: {"product_name" : "", "product_price": #.##, "product_quantity": #}
     # return: error if fails
 
 def set_quantity():
-
+    """sets item quantity"""
+    # input: integer value
+    # sets quantity of item in the list, must reference item from list contents when changing value, default value is 1
+    # return: ??
 
 def remove_item():
-
+    """user removing an item from the list"""
 
 def clear():
-
+    """user clearing all items from the list"""
 
 def find_price():
-
+    """finding price of item/product using Kroger API call"""
 
 def product_search():
-
+    """searches for products using query and Kroger API"""
+    # get search query from text field/search bar
+    # use get_products()
 
 def recipe_search():
-    query = 
+    """searches for recipes using query and TinyPlates API"""
+    # get search query from text field/search bar
+    # use get_recipes()
 
 def save_list():
+    """saves list and data to lists.json"""
+    # saves any changes about the list to lists.json (list name, list contents, list ID should never change)
+
+def load_list():
+    """loads list and data from lists.json"""
+    # 
