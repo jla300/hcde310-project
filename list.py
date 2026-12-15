@@ -122,10 +122,10 @@ def save_list():
     with open("lists.json", "w") as f:
         json.dump(lists, f)
 
-def load_list():
+def load_list(list_id):
     """loads list and data from lists.json"""
     # loads list by list ID from lists.json, user must log in and list IDs are stored with the user's account
     # list name and contets fall under the list ID and should be loaded into the list object in memory
     with open("lists.json", "r") as f:
         lists = json.load(f)
-    return lists
+    return lists[list_id]

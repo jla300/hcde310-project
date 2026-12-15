@@ -20,8 +20,8 @@ def login():
     # if credentials are valid, logs in the user
     # if credentials are invalid, returns an error message
     with open("lists.json", "r") as f:
-        lists.json = json.load(f)
-    if username in lists.json and lists.json[username] == password:
+        lists_data = json.load(f)
+    if username in lists_data and lists_data[username] == password:
         return render_template("login.html", success="Login successful.")
     else:
         return render_template("login.html", error="Invalid username or password.")
@@ -40,13 +40,13 @@ def signup():
     # If it does, return an error message
     # If it doesn't, create a new user account and save to lists.json file
     with open("lists.json", "r") as f:
-        lists.json = json.load(f)
-    if username in lists.json:
+        lists_data = json.load(f)
+    if username in lists_data:
         return render_template("signup.html", error="Username already exists.")
     # Create a new user account and save to lists.json file
-    lists.json[username] = password
+    lists_data[username] = password
     with open("lists.json", "w") as f:      # saves the updated lists.json file with the new user account
-        json.dump(lists.json, f)
+        json.dump(lists_data, f)
 
     return render_template("signup.html")
 
@@ -54,12 +54,13 @@ def signup():
 def list():
     # create new list with unique identifying code
     list_id = "".join(random.choices(string.ascii_letters + string.digits, k=6))  # AI-written: generates a random 6-character alphanumeric string to be used as the unique identifier for the list
+    list_name = request.form.get("list_name")
     # save list id to .json file, under user account, along with list name and contents
     with open("lists.json", "r") as f:
-        lists.json = json.load(f)
-    lists.json[list_id] = {"name": list_name, "contents": {}}
+        lists_data = json.load(f)
+    lists_data[list_id] = {"name": list_name, "contents": {}}
     with open("lists.json", "w") as f:
-        json.dump(lists.json, f)
+        json.dump(lists_data, f)
 
     return render_template("list.html")
 
