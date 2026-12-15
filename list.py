@@ -12,7 +12,10 @@ list_contents = {}
 
 def new_list():
     """user creating a new list"""
-    # input: list name
+    # input: list name, default list name is "My List"
+    # if no list name is provided, use "My List"
+    if list_name.strip() == "":
+        list_name = "My List"
     # load lists.json to check existing list IDs
     # creates list ID, 6-character randomized alphanumeric String
     # all IDs should be saved to lists.json and no two lists should have the same ID

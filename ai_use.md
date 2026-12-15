@@ -8,3 +8,7 @@ https://claude.ai/share/2a7e8d3f-1cf3-41ea-89fa-a7452db2ee31
 Used in-line text suggestions to flush out and describe the purpose and components of each function in list.py
 
 Heavily relied on AI assistance when designing HTML templates
+
+Asked Copilot to explain how to pass a user input from HTML back into a python file
+https://claude.ai/share/89e1b5d9-25bd-4e91-83cf-8003e569f4ad
+
