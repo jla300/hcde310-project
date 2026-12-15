@@ -8,6 +8,20 @@ app = Flask(__name__)
 def home():
     return render_template("home.html")
 
+@app.route("/login")
+def login():
+    # login page for user to enter credentials
+
+
+    return render_template("login.html")
+
+@app.route("/signup")
+def signup():
+    # signup page for user to create account
+
+
+    return render_template("signup.html")
+
 @app.route("/list")
 def list():
     # create new list with unique identifying code
