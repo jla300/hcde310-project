@@ -26,29 +26,30 @@ def login():
     else:
         return render_template("login.html", error="Invalid username or password.")
 
-@app.route("/signup")
+@app.route("/signup", methods=["GET", "POST"])
 def signup():
-    # signup page for user to create account
-    username = request.form.get("username")
-    password = request.form.get("password")
-    # checks if username already exists in lists.json file
-    # if username exists, returns an error message
-    # if username does not exist, creates new user account and saves to lists.json file
-    if username.strip() == "" or password.strip() == "":
+    # A plain visit (clicking the Signup link) just shows the empty form
+    if request.method == "GET":
+        return render_template("signup.html")
+
+    # From here on, the form was submitted (POST)
+    username = request.form.get("username", "").strip()
+    password = request.form.get("password", "")
+
+    if username == "" or password == "":
         return render_template("signup.html", error="Username and password cannot be empty.")
-    # Check if username already exists
-    # If it does, return an error message
-    # If it doesn't, create a new user account and save to lists.json file
+
     with open("lists.json", "r") as f:
         lists_data = json.load(f)
+
     if username in lists_data:
         return render_template("signup.html", error="Username already exists.")
-    # Create a new user account and save to lists.json file
+
     lists_data[username] = password
-    with open("lists.json", "w") as f:      # saves the updated lists.json file with the new user account
+    with open("lists.json", "w") as f:
         json.dump(lists_data, f)
 
-    return render_template("signup.html")
+    return render_template("signup.html", success="Account created.")
 
 @app.route("/list")
 def list():

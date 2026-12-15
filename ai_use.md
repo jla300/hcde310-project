@@ -26,3 +26,7 @@ AI-written set_quantity(), remove_item(), and clear() functions
 AI-written find_price(), product_search(), and recipe_search() functions
 
 AI used to fix errors referencing lists.json file, was not loaded/read before trying to save to file
+
+Encountered Internal server error when trying to test app, asked Claude for help
+https://claude.ai/share/634144ae-8163-48b7-9724-f69023f2a179
+
