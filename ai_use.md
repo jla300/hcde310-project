@@ -24,3 +24,5 @@ AI-written add_item() function, using find_price() with item name as an input, t
 AI-written set_quantity(), remove_item(), and clear() functions
 
 AI-written find_price(), product_search(), and recipe_search() functions
+
+AI used to fix errors referencing lists.json file, was not loaded/read before trying to save to file

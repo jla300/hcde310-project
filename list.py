@@ -26,10 +26,10 @@ def new_list():
     # all IDs should be saved to lists.json and no two lists should have the same ID
     # list ID, list name, and list contents should all be saved to lists.json
     with open("lists.json", "r") as f:
-        lists.json = json.load(f)
-    lists.json[list_id] = {"name": list_name, "contents": list_contents}
+        lists = json.load(f)
+    lists[list_id] = {"name": list_name, "contents": list_contents}
     with open("lists.json", "w") as f:
-        json.dump(lists.json, f)
+        json.dump(lists, f)
 
 def add_item(item_name, item_price):
     """user adding an item to the list"""
@@ -38,10 +38,10 @@ def add_item(item_name, item_price):
     list_contents[item_name] = {"product_price": item_price, "product_quantity": 1}
     # appends item to a list of dictionaries formatted as: {"product_name" : "", "product_price": #.##, "product_quantity": #} stored in list_contents alongside list ID and list name in lists.json
     with open("lists.json", "r") as f:
-        lists.json = json.load(f)
-    lists.json[list_id]["contents"][item_name] = {"product_price": item_price, "product_quantity": 1}
+        lists = json.load(f)
+    lists[list_id]["contents"][item_name] = {"product_price": item_price, "product_quantity": 1}
     with open("lists.json", "w") as f:
-        json.dump(lists.json, f)
+        json.dump(lists, f)
     # return: error if fails
     return None
 
@@ -116,8 +116,16 @@ def add_ingredients(recipe_id):
 def save_list():
     """saves list and data to lists.json"""
     # saves any changes about the list to lists.json (list name, list contents, list ID should never change)
+    with open("lists.json", "r") as f:
+        lists = json.load(f)
+    lists[list_id] = {"name": list_name, "contents": list_contents}
+    with open("lists.json", "w") as f:
+        json.dump(lists, f)
 
 def load_list():
     """loads list and data from lists.json"""
     # loads list by list ID from lists.json, user must log in and list IDs are stored with the user's account
     # list name and contets fall under the list ID and should be loaded into the list object in memory
+    with open("lists.json", "r") as f:
+        lists = json.load(f)
+    return lists
