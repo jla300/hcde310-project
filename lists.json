@@ -1,1 +1,23 @@
-{"jla": "121212"}
+{
+"username":"jla",
+"password":"121212",    
+"list-details":
+    [
+        {
+            "list_id": "AAAAAA",
+            "list name": "My List",
+            "list contents": [
+                {"product_name" : "potato", "product_price": 2.99, "product_quantity": 1},
+                {"product_name" : "tomato", "product_price": 2.99, "product_quantity": 1},
+            ]
+        },
+        {
+            "list_id": "BBBBBB",
+            "list name": "Another List",
+            "list contents": [
+                {"product_name" : "potato", "product_price": 2.99, "product_quantity": 1},
+                {"product_name" : "potato", "product_price": 2.99, "product_quantity": 1},
+            ]
+        }
+    ]
+}
