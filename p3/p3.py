@@ -22,6 +22,21 @@ def save_data(data):
     with open("list.json", "w") as f:
         json.dump(data, f, indent=4)
 
+def add_ingredients(recipe_id):
+    list_updates = {'products': {}}
+    # Fetch the recipe details
+    recipe_data = get_recipe_by_id(recipe_id)
+    # iterate through the ingredients of the recipe and fetch product details from Kroger API
+    for ingredient in recipe_data["results"]["ingredients"]:
+        ingredient_data = get_products(ingredient) # call for ingredient data from Kroger API
+        # adding each field in a list.json product to a dictionary to append to list.json
+        list_updates['products'][ingredient] = {
+            "name": ingredient,
+            "description": ingredient_data["data"][0]["description"],
+            "image": ingredient_data["data"][0]["images"][0]["sizes"][0]["url"]
+        }
+    return list_updates
+
 @app.route('/')
 def home():
 
@@ -30,7 +45,7 @@ def home():
 @app.route('/list') # in this scope, there is only one list, no need for list id or list name, only contents
 def list():
     list_data = load_data()
-    # list updates 
+    # list updates received from recipes page or recipe-details page when user adds a recipe to their list, passed as query parameter in URL
     list_updates = request.args.get('list_updates', None)
     if list_updates:
         list_data['products'].append(list_updates)

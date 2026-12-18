@@ -4,6 +4,20 @@ APIs: Kroger, TinyPlates
 list.json:
 file that stores list data (list of items/products added to the list)
 
+adding ingredients:
+makes call to kroger API, returns .json of product details for first item
+need to take ingredient name from list of ingredients from recipe
+path: ['results']['ingredients']['name'], iterate for each ingredient
+loop call for each ingredient
+take json file for each API call, convert data into correct format for list.json
+fields and path:
+name: 
+description: 
+image: 
+price: 
+quantity (defaults to 1, may add functionality later): no path, quantity is defined by user
+append each item to list.json
+
 home page:
 inputs: none
 features:

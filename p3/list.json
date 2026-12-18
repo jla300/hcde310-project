@@ -3,16 +3,12 @@
         {
             "product_description": "bag of russet potatoes",
             "product_image": "",
-            "product_name": "potato",
-            "product_price": 3.99,
-            "product_quantity": 1
+            "product_name": "potato"
         },
         {
             "product_description": "heirloom tomato",
             "product_image": "",
-            "product_name": "tomato",
-            "product_price": 6.99,
-            "product_quantity": 1
+            "product_name": "tomato"
         }
     ]
 }

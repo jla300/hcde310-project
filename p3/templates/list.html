@@ -10,14 +10,12 @@
     <!-- button to return to home page-->
     <button onclick="window.location.href='/'">Return to Home</button>
     <ul>
-        <!-- Display each product in the list, show image, name, description, price, and quantity -->
+        <!-- Display each product in the list, show image, name, description-->
         {% for item in list_data["products"] %}
             <li>
                 <p>Image: <img src="{{ item.product_image }}" alt="{{ item.product_name }}"></p>
                 <h3>{{ item.product_name }}</h3>
                 <p>{{ item.product_description }}</p>
-                <p>Price: ${{ item.product_price }}</p>
-                <p>Quantity: {{ item.product_quantity }}</p>
             </li>
         {% endfor %}
     </ul>
