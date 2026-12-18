@@ -15,8 +15,7 @@ def get_recipes(term):
         headers={"Authorization": f"Bearer {tinykey}"},                         # same functionality as seen in the Kroger API call, encodes authorization credentials into HTTP link
         params={
             "query" : term,
-            "limit" : 1,
-            "fields": ["id", "title", "description"]
+            "limit" : 1
         }
     )
     recipes = tiny_response.json()
@@ -31,5 +30,5 @@ def get_recipe_by_id(recipe_id):
     return recipe
 
 # # testing the functions
-# pprint(get_recipes("potato"))
+# pprint(get_recipes("risotto"))
 # pprint(get_recipe_by_id("potato-soup"))

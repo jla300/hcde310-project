@@ -79,7 +79,7 @@ def get_product_by_id(product_id):
 
 # # testing functions
 # access_token = fetch_new_token()
-# pprint (get_products("potato"))
+pprint (get_products("potato"))
 # # e = get_products("potato")
 # # for product in e['data']:
 # #     print(product['description'])
