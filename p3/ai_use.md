@@ -11,3 +11,4 @@ also adapted home.html code using in-line suggestions
 
 [12/17/26, 19:53] verified that routes work, recipes not showing results, haven't tested list data yet
 
+adapted code for recipes and recipe-details path, commented intended use and used in-line suggestions

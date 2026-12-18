@@ -29,11 +29,13 @@ def list():
 
 @app.route('/recipes') 
 def recipes():
-    recipes_data = get_recipes(term=request.args.get('query', ''))
-    return render_template('recipes.html', recipes_data=recipes_data)
+    # recipe search term comes from home page search form, passed as query parameter in URL
+    search_term = request.args.get('search_term', '')
+    recipes_data = get_recipes(term=search_term)
+    return render_template('recipes.html', recipes_data=recipes_data, search_term=search_term)
 
 @app.route('/recipe-details')
 def recipe_details():
-    recipe_id = request.args.get('recipe_id')
-    recipe_data = get_recipe_by_id(recipe_id)
+    # page is shown when user clicks on recipe card from recipes.html, recipe_id is passed as query parameter in URL
+    recipe_data = get_recipe_by_id(recipe_id=request.args.get('recipe_id', ''))
     return render_template('recipe_details.html', recipe_data=recipe_data)
