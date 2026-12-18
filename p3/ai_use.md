@@ -18,3 +18,5 @@ adapted code for recipes and recipe-details path, commented intended use and use
 removed fields limitation from get_recipes() in plates.py, suspected to be the problem with search results
 did not fix recipe results
 
+prompted copilot assistant to read and review my p3 files for flaws in logic and data flow
+

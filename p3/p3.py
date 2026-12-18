@@ -10,12 +10,17 @@ from plates import get_recipes, get_recipe_by_id
 app = Flask(__name__)
 
 def load_data():
-    # Reads lists.json. If the file is missing or empty, treat it as "no data yet"
+    # Reads list.json. If the file is missing or empty, treat it as "no data yet"
     try:
         with open("list.json", "r") as f:
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
         return {}
+
+def save_data(data):
+    # Saves data to list.json
+    with open("list.json", "w") as f:
+        json.dump(data, f, indent=4)
 
 @app.route('/')
 def home():
@@ -25,7 +30,10 @@ def home():
 @app.route('/list') # in this scope, there is only one list, no need for list id or list name, only contents
 def list():
     list_data = load_data()
-    return render_template('list.html', list_data=list_data)
+    list_updates = request.args.get('list_updates', None)
+    list_data = list_data.append(list_updates) if list_updates else list_data
+    save_data(list_data)
+    return render_template('list.html', list_data=list_data, list_updates=list_updates)
 
 @app.route('/recipes') 
 def recipes():

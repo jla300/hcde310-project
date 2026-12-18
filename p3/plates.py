@@ -15,8 +15,7 @@ def get_recipes(term):
         headers={"Authorization": f"Bearer {tinykey}"},                         # same functionality as seen in the Kroger API call, encodes authorization credentials into HTTP link
         params={
             "query" : term,
-            "limit" : 1,
-            "fields": ["id", "title", "description"]
+            "limit" : 1
         }
     )
     recipes = tiny_response.json()
