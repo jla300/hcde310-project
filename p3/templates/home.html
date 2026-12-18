@@ -12,8 +12,11 @@
     <button onclick="window.location.href='/list'">View My List</button>
 
     <!-- Search for recipes, text field with search button -->
+    <!-- Search query should be passed to recipes.html where it will be displayed as a grid of interactable cards -->
+    <!-- Each card should display the recipe title and description and have a small + button that allows the user to add the recipe's ingredients to their list -->
     <form action="/recipes" method="get">
-        <input type="text" name="term" placeholder="Search for recipes...">
+        <input type="text" name="search_term" placeholder="Search for recipes...">
         <button type="submit">Search</button>
+    </form>
 </body>
 </html>
