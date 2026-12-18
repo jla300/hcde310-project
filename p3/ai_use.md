@@ -3,3 +3,9 @@ using outlines/ideas from original project pages
 in-line text suggestions used to build new html templates
 
 in-line text programmed using 'url_for()' in html templates, not sure what it does or if it's a placeholder
+
+functions and other code imported from original files are mainly AI-assisted/generated using both Claude and in-line text suggestions
+
+added data functionalities (passing data through, and outputting data) for recipe results and recipe details using in-line suggestions
+also adapted home.html code using in-line suggestions
+

@@ -8,13 +8,12 @@
 <body>
     <!-- This is the home page of the application -->
     <h1>Dawg Dishes</h1>
-    <!-- View List button-->
-    <a href="{{ url_for('list') }}">View List</a>
+    <!-- View List button, takes user to list.html with list data -->
+    <button onclick="window.location.href='/list'">View My List</button>
 
-    <!-- Search for recipes-->
-    <form action="{{ url_for('recipes') }}" method="GET">
-        <input type="text" name="query" placeholder="Search for recipes...">
+    <!-- Search for recipes, text field with search button -->
+    <form action="/recipes" method="get">
+        <input type="text" name="term" placeholder="Search for recipes...">
         <button type="submit">Search</button>
-    </form>
 </body>
 </html>

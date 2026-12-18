@@ -7,10 +7,16 @@
 </head>
 <body>
     <h1>Recipes</h1>
-    <ul>
-        {% for recipe in recipes %}
-            <li>{{ recipe }}</li>
-        {% endfor %}
-    </ul>
+    <div class="recipe-grid">
+    {% for recipe in recipes %}
+      <div class="recipe-card">
+        <h3>{{ recipe.title }}</h3>
+        <p>{{ recipe.description }}</p>
+        <button onclick="window.location.href='/recipe_details?recipe_id={{ recipe.id }}'">View Details</button>
+        <!-- Ingredients are added by taking the name of each ingredient, looping a call to the Kroger API, and using add_item() to add the top result of each ingredient to the list -->
+        <button onclick="add_ingredients('{{ recipe.id }}')">Add Ingredients</button>
+      </div>
+    {% endfor %}
+    </div>
 </body>
 </html>

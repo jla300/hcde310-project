@@ -29,10 +29,11 @@ def list():
 
 @app.route('/recipes') 
 def recipes():
-
-    return render_template('recipes.html')
+    recipes_data = get_recipes(term=request.args.get('query', ''))
+    return render_template('recipes.html', recipes_data=recipes_data)
 
 @app.route('/recipe-details')
 def recipe_details():
-
-    return render_template('recipe_details.html')
+    recipe_id = request.args.get('recipe_id')
+    recipe_data = get_recipe_by_id(recipe_id)
+    return render_template('recipe_details.html', recipe_data=recipe_data)
