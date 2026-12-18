@@ -3,22 +3,36 @@
 # templates: home.html, list.html, recipes.html, recipe_details.html
 # focus on user searching for recipes, adding them to their list, and saving list data.
 
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, json, render_template, request, redirect, url_for
+from kroger import get_products, get_product_by_id
+from plates import get_recipes, get_recipe_by_id
 
 app = Flask(__name__)
 
+def load_data():
+    # Reads lists.json. If the file is missing or empty, treat it as "no data yet"
+    try:
+        with open("list.json", "r") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
 @app.route('/')
 def home():
+
     return render_template('home.html')
 
-@app.route('/list')
+@app.route('/list') # in this scope, there is only one list, no need for list id or list name, only contents
 def list():
-    return render_template('list.html')
+    list_data = load_data()
+    return render_template('list.html', list_data=list_data)
 
-@app.route('/recipes')
+@app.route('/recipes') 
 def recipes():
+
     return render_template('recipes.html')
 
 @app.route('/recipe-details')
 def recipe_details():
+
     return render_template('recipe_details.html')
