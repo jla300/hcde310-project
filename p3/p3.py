@@ -30,8 +30,10 @@ def home():
 @app.route('/list') # in this scope, there is only one list, no need for list id or list name, only contents
 def list():
     list_data = load_data()
+    # list updates 
     list_updates = request.args.get('list_updates', None)
-    list_data = list_data.append(list_updates) if list_updates else list_data
+    if list_updates:
+        list_data['products'].append(list_updates)
     save_data(list_data)
     return render_template('list.html', list_data=list_data, list_updates=list_updates)
 
