@@ -35,6 +35,9 @@ def add_ingredients(recipe_id):
             "description": ingredient_data["data"][0]["description"],
             "image": ingredient_data["data"][0]["images"][0]["sizes"][0]["url"]
         }
+    new_data = load_data()
+    new_data['products'].append(list_updates)
+    save_data(new_data)
     return list_updates
 
 @app.route('/')
