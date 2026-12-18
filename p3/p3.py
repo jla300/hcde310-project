@@ -60,7 +60,7 @@ def recipes():
     return render_template('recipes.html', recipes_data=recipes_data, search_term=search_term)
 
 @app.route('/recipe-details')
-def recipe_details():
+def recipe_details(recipe_id):
     # page is shown when user clicks on recipe card from recipes.html, recipe_id is passed as query parameter in URL
-    recipe_data = get_recipe_by_id(recipe_id=request.args.get('recipe_id', ''))
+    recipe_data = get_recipe_by_id(recipe_id=recipe_id)
     return render_template('recipe_details.html', recipe_data=recipe_data)
