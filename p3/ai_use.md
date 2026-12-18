@@ -9,3 +9,5 @@ functions and other code imported from original files are mainly AI-assisted/gen
 added data functionalities (passing data through, and outputting data) for recipe results and recipe details using in-line suggestions
 also adapted home.html code using in-line suggestions
 
+[12/17/26, 19:53] verified that routes work, recipes not showing results, haven't tested list data yet
+
