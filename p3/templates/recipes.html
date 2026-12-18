@@ -9,9 +9,9 @@
     <h1>Recipes</h1>
     <p>Search results for: {{ search_term }}</p>
     <div class="recipe-grid">
-    {% for recipe in recipes %}
+    {% for recipe in recipes_data["results"] %}
       <div class="recipe-card">
-        <h3>{{ recipe.title }}</h3>
+        <h3>{{ recipe.name }}</h3>
         <p>{{ recipe.description }}</p>
         <button onclick="window.location.href='/recipe_details?recipe_id={{ recipe.id }}'">View Details</button>
         <!-- Ingredients are added by taking the name of each ingredient, looping a call to the Kroger API, and using add_item() to add the top result of each ingredient to the list -->
